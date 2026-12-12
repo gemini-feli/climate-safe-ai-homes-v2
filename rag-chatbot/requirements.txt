@@ -1,0 +1,9 @@
+chromadb
+sentence-transformers
+ollama
+requests
+python-dotenv
+fastapi
+uvicorn
+Pillow
+python-multipart

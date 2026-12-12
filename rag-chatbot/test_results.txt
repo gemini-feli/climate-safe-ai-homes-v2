@@ -1,0 +1,29 @@
+...................................
+----------------------------------------------------------------------
+Ran 35 tests in 0.048s
+
+OK
+[ClimaNest vision] attempt 1: 'A group of houses are surrounded by floodwater.'
+[ClimaNest vision] attempt 1: 'Several urns are visible, and they are cracked and broken.'
+[ClimaNest vision] terrain check: 'I cannot determine what is on the ground.'
+[ClimaNest vision] attempt 1: 'A bedroom with a bed, curtains, and a teddy bear.'
+[ClimaNest vision] attempt 1: 'Several urns are visible, and they are cracked and broken.'
+[ClimaNest vision] terrain check: 'Bare soil on a plain is dry and cracked in large polygons.'
+[ClimaNest vision] attempt 1: 'People standing around a pile of trees and debris with a yellow tractor.'
+[ClimaNest vision] debris check: 'A muddy river is visible behind the debris piles and logs.'
+[ClimaNest vision] attempt 1: 'Many homes surrounded by muddy floodwater.'
+[ClimaNest vision] attempt 1: 'People standing around a pile of trees and debris with a yellow tractor.'
+[ClimaNest vision] debris check: 'No.'
+[ClimaNest vision] attempt 1: 'Several floors of a concrete building collapsed with rubble and twisted steel.'
+[ClimaNest vision] attempt 1: 'Several urns are visible, and they are cracked and broken.'
+[ClimaNest vision] terrain check: 'There are flames inside an apartment bedroom.'
+[ClimaNest vision] attempt 1: 'A steep crumbling cliff face is visible on a hillside next to a lake.'
+[ClimaNest vision] attempt 1: 'Several urns are visible, and they are cracked and broken.'
+[ClimaNest vision] terrain check: 'A wide stretch of exposed dry cracked soil and bare earth.'
+[ClimaNest vision] attempt 1: 'A room contains a bed, curtains and a chair.'
+[ClimaNest vision] attempt 1: "urn of water, fire, fireman, fire, fireman's jacket, fireman's pants, fireman's helmet, fireman's boots, fireman's gloves, fireman's boots, fireman's boots, fir"
+[ClimaNest vision] attempt 2: 'Firefighters are spraying water on burning trees with visible smoke.'
+[ClimaNest vision] attempt 1: "urn of water, fire, fireman, fire, fireman's jacket, fireman's pants, fireman's helmet, fireman's boots, fireman's gloves, fireman's boots, fireman's boots, fir"
+[ClimaNest vision] attempt 2: 'A normal bedroom with a bed and a green couch.'
+[ClimaNest vision] attempt 1: "urn of water, fire, fireman, fire, fireman's jacket, fireman's pants, fireman's helmet, fireman's boots, fireman's gloves, fireman's boots, fireman's boots, fir"
+[ClimaNest vision] attempt 2: "urn of water, fire, fireman, fire, fireman's jacket, fireman's pants, fireman's helmet, fireman's boots, fireman's gloves, fireman's boots, fireman's boots, fir"

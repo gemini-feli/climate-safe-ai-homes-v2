@@ -1,0 +1,28 @@
+DOCUMENT: HOME HEAT PROTECTION
+TOPIC: Reducing indoor heat during hot weather and heatwaves
+PURPOSE: General household guidance for a climate-safety retrieval chatbot
+
+CORE GUIDANCE
+1. Block direct sun. During the hottest part of the day, close windows that receive strong sunlight when outdoor air is hotter than indoor air. Use curtains, blinds, shutters, or external shading where available.
+2. Ventilate at cooler times. When outdoor air becomes cooler than indoor air, open windows if it is safe to do so. Close them again when outdoor air becomes hotter or polluted. Consider security, insects, and local air quality before opening windows.
+3. Reduce indoor heat sources. Turn off unnecessary lights and electrical devices. Avoid using ovens or other heat-generating appliances when not needed.
+4. Use the coolest room. Spend time in the coolest safe room, especially during the hottest hours and overnight. Check on household members who may be more vulnerable to heat.
+5. Improve shade where practical. Shade sun-facing windows with awnings, shutters, exterior blinds, or suitable shade structures. Keep exits and ventilation paths unobstructed.
+6. Consider longer-term building improvements. Roof insulation, reflective roof coatings, external shading, and appropriate ventilation may reduce heat entering a building. Suitability depends on roof material, climate, moisture, building design, and local regulations. Consult a qualified building professional before major changes.
+7. Use cooling equipment safely. Follow the manufacturer's instructions for air conditioners, fans, and other cooling devices. Keep electrical equipment dry and avoid overloaded sockets or damaged cords. If using a fan during extreme heat, follow current local public-health guidance; a fan alone may not adequately protect a person in very hot conditions.
+8. Prepare for power cuts. Keep drinking water, charged phones, lights, and necessary medicines available. Identify a safe cooler place you can go to if the home becomes dangerously hot.
+9. Keep heat safety in perspective. Cooling the building does not replace hydration, rest, checking on vulnerable people, or following official heat warnings.
+
+IMPORTANT LIMITATIONS
+- These are general measures, not a building inspection or engineering design.
+- Do not assume a specific roof, wall, or window treatment is suitable for every home.
+- Do not claim that a home is safe without knowing its design and actual indoor conditions.
+- Follow local heat-health alerts and emergency instructions.
+
+SOURCES
+World Health Organization, Heat and health:
+https://www.who.int/en/news-room/fact-sheets/detail/climate-change-heat-and-health
+World Health Organization, Heatwaves: How to stay cool:
+https://www.who.int/news-room/questions-and-answers/item/heatwaves-how-to-stay-cool
+India Meteorological Department, Heat Wave Guidance:
+https://mausam.imd.gov.in/responsive/heatwave_guidance.php

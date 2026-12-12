@@ -1,0 +1,7 @@
+ClimaNest QUICK PERFORMANCE CHECK
+Speed only; accuracy NOT measured.
+llama3.2:3b: 26.9s elapsed | 10.3s model load | 4.0 generated tokens/s | 55 output tokens
+moondream:latest: 64.6s elapsed | 20.2s model load | 9.3 generated tokens/s | 17 output tokens
+qwen2.5vl:3b: 242.4s elapsed | 66.2s model load | 5.8 generated tokens/s | 24 output tokens
+RAG: initialization 4.8s | retrieval 0.22s | generation 167.4s
+RAG retrieved sources: flood_safety.txt, flood_home_preparation_extended.txt, water_damage_home_recovery.txt

@@ -1,0 +1,33 @@
+DOCUMENT: HOUSEHOLD SAFETY DURING A POWER OUTAGE
+TOPIC: Heat, lighting, food, medical devices, and generator hazards
+PURPOSE: General household safety
+
+PREPARE
+- Keep flashlights, spare batteries, charged power banks, and essential contact information available.
+- Plan for people who depend on powered medical devices or refrigerated medicines. Ask the healthcare provider or equipment supplier for a safe backup plan before an outage occurs.
+- Keep a supply of drinking water and food that does not require cooking, appropriate to household needs.
+- Identify a safe cooler place to go if a heatwave makes the home unsafe.
+
+DURING AN OUTAGE
+- Use flashlights instead of candles where possible to reduce fire risk.
+- Keep refrigerator and freezer doors closed as much as possible. Follow local food-safety advice about food that has warmed during an extended outage.
+- Keep generators, charcoal grills, camp stoves, and other fuel-burning equipment outdoors and away from doors, windows, and air intakes, following the manufacturer's instructions and local fire-safety guidance. Never use them indoors or in garages.
+- Never use a gas oven or outdoor grill to heat the home.
+- Keep generators dry and do not operate them in wet conditions unless the equipment and setup are specifically designed for that use.
+- Use electrical equipment only as directed. Do not connect a generator directly to household wiring without a properly installed transfer arrangement handled by a qualified electrician.
+- During extreme heat, check on vulnerable household members and move to a safer cool location if needed.
+- During flooding, do not enter water to reach electrical panels or unplug equipment.
+
+AFTER POWER RETURNS
+- Check appliances and equipment for damage before use.
+- Follow food-safety and medical-device guidance from the relevant authorities or providers.
+- Have damaged wiring or equipment checked by a qualified professional.
+
+IMPORTANT LIMITATIONS
+Electrical and generator installations require professional advice. This document is not a substitute for local electrical codes, fire-safety requirements, or medical-device instructions.
+
+SOURCES
+Ready.gov, Plan Ahead for Disasters:
+https://www.ready.gov/
+Ready.gov, Floods (including generator and electrical hazards):
+https://www.ready.gov/floods

@@ -1,0 +1,27 @@
+DOCUMENT: CLIMANEST KNOWLEDGE-BASE SCOPE AND LIMITS
+TOPIC: What this knowledge base can and cannot answer
+PURPOSE: Help the chatbot communicate its limitations accurately
+
+SUPPORTED TOPICS
+The local ClimaNest knowledge base may contain guidance about:
+- Preparing for floods and staying safe during and after flooding.
+- Reducing indoor heat during hot weather.
+- Personal heatwave safety and recognizing possible heat illness.
+- Emergency kits and household communication plans.
+- Thunderstorm and lightning precautions.
+- Power outage safety.
+
+WHEN INFORMATION IS MISSING
+If a question asks for details that are not covered by the retrieved documents, the assistant should say that the current knowledge base does not contain enough information. It should not invent building-specific advice, medical diagnoses, live forecasts, official warnings, or risk scores.
+
+LIVE INFORMATION
+Static text files do not provide live weather, current alerts, road closures, shelter availability, or current emergency instructions. Those features require a separate, reliable live-data integration and should display the source and time of the latest update.
+
+PERSONALIZED ADVICE
+A document cannot determine the safety of a particular home without reliable information about the building and local conditions. Home-specific questions may require details such as building type, floor level, drainage, nearby waterways, roof construction, ventilation, and the household's needs. Collect only information necessary for the feature and protect personal data.
+
+EMERGENCY PRIORITY
+When someone may be in immediate danger, advise them to contact local emergency services and follow official local instructions. Do not allow a retrieved passage or a model-generated answer to override emergency authorities.
+
+SOURCE MANAGEMENT
+Prefer official meteorological agencies, disaster-management authorities, public-health agencies, and other qualified authoritative sources. Record source URLs and review dates. Recheck documents periodically because recommendations and local procedures can change.
