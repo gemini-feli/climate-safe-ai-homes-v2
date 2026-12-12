@@ -6,8 +6,13 @@ from typing import Tuple, Optional
 from rapidfuzz import fuzz
 
 # Firebase (optional)
-import firebase_admin
-from firebase_admin import credentials, firestore
+try:
+    import firebase_admin
+    from firebase_admin import credentials, firestore
+except Exception as e:
+    firebase_admin = None
+    credentials = None
+    firestore = None
 
 FIREBASE_JSON = os.path.join(
     os.path.dirname(__file__),
@@ -19,7 +24,7 @@ db = None
 
 def try_init_firebase():
     global db
-    if db:
+    if db or firebase_admin is None or firestore is None:
         return
     try:
         if not firebase_admin._apps:

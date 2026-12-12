@@ -1,36 +1,70 @@
 import { useEffect, useRef, useState } from 'react'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BellRing,
+  Camera,
+  Check,
+  CloudSun,
+  Copy,
+  Flame,
+  Home,
+  Info,
+  Keyboard,
+  LayoutGrid,
+  Mic,
+  Paperclip,
+  Pencil,
+  RotateCcw,
+  Send,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  Thermometer,
+  Volume2,
+  Waves,
+  X,
+  Zap,
+} from 'lucide-react'
 import './App.css'
 
+const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  (window.location.port === '5173' ? '' : 'http://127.0.0.1:8000')
+
 const suggestions = [
-  { icon: '🌊', title: 'Prepare for a flood', prompt: 'How can I prepare my home for a flood?' },
-  { icon: '🌡️', title: 'Stay safe in a heatwave', prompt: 'How can I keep my home safe during a heatwave?' },
-  { icon: '🏠', title: 'Make my home safer', prompt: 'What can I do to make my home safer during extreme weather?' },
+  { Icon: Waves, title: 'Prepare for a flood', prompt: 'How can I prepare my home for a flood?' },
+  { Icon: Thermometer, title: 'Stay safe in a heatwave', prompt: 'How can I keep my home safe during a heatwave?' },
+  { Icon: Home, title: 'Make my home safer', prompt: 'What can I do to make my home safer during extreme weather?' },
 ]
 
 const emergencyActions = [
   {
-    icon: '🌊',
+    Icon: Waves,
     title: 'Flood',
     description: 'Rising water or flooding',
     prompt: 'Water is entering my house. What should I do right now?',
     style: 'flood',
   },
   {
-    icon: '🔥',
+    Icon: Flame,
     title: 'Fire',
     description: 'Fire or smoke nearby',
     prompt: 'There is a fire or smoke emergency near my home. What should I do right now?',
     style: 'fire',
   },
   {
-    icon: '🌡️',
+    Icon: Thermometer,
     title: 'Heatwave',
     description: 'Extreme heat safety',
     prompt: 'How can I protect myself and my household during a heatwave?',
     style: 'heat',
   },
   {
-    icon: '🆘',
+    Icon: ShieldAlert,
     title: 'Other emergency',
     description: 'Get safety guidance',
     prompt: 'I may be experiencing an emergency. Help me identify the immediate safety steps I should take.',
@@ -106,7 +140,7 @@ function App() {
 
     async function checkApi() {
       try {
-        const response = await fetch('/api/health')
+        const response = await fetch(`${API_BASE}/api/health`)
         if (!response.ok) throw new Error('API unavailable')
         const data = await response.json()
         if (!cancelled) {
@@ -161,7 +195,7 @@ function App() {
     setSending(true)
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: cleanQuestion }),
@@ -246,7 +280,7 @@ function App() {
     formData.append('question', questionToAsk)
 
     try {
-      const response = await fetch('/api/analyze-image', {
+      const response = await fetch(`${API_BASE}/api/analyze-image`, {
         method: 'POST',
         body: formData,
       })
@@ -392,7 +426,7 @@ function App() {
     setError('')
 
     try {
-      const response = await fetch('/api/clear', { method: 'POST' })
+      const response = await fetch(`${API_BASE}/api/clear`, { method: 'POST' })
       if (!response.ok) throw new Error('Could not clear conversation memory.')
 
       if ('speechSynthesis' in window) window.speechSynthesis.cancel()
@@ -506,12 +540,15 @@ function App() {
         <div className="sidebar-label">YOUR WORKSPACE</div>
         <nav className="navigation" aria-label="Main navigation">
           {[
-            ['Overview', '◫'], ['Assistant', '✳'], ['Weather', '☁'],
-            ['Preparedness', '◈'], ['Report hazard', '◎'],
-          ].map(([item, icon]) => (
+            ['Overview', LayoutGrid],
+            ['Assistant', Sparkles],
+            ['Weather', CloudSun],
+            ['Preparedness', ShieldCheck],
+            ['Report hazard', AlertTriangle],
+          ].map(([item, NavIcon]) => (
             <button key={item} type="button" className={`nav-item ${activeNav === item ? 'active' : ''}`}
               onClick={() => selectNav(item)}>
-              <span className="nav-icon" aria-hidden="true">{icon}</span><span>{item}</span>
+              <span className="nav-icon" aria-hidden="true"><NavIcon size={17} strokeWidth={2.1} /></span><span>{item}</span>
               {activeNav === item && <span className="nav-indicator" aria-hidden="true" />}
             </button>
           ))}
@@ -524,7 +561,7 @@ function App() {
           <div className="visual-caption">Ready for what's next.</div>
         </div>
         <div className="sidebar-foot">
-          <span className="foot-sparkle">✧</span>
+          <span className="foot-sparkle"><ShieldCheck size={17} /></span>
           <div><strong>Safety comes first.</strong><p>One clear step at a time.</p></div>
         </div>
         <p className="sidebar-legal">Local prototype · Live official alerts unavailable</p>
@@ -538,11 +575,20 @@ function App() {
             <p>Practical help for a safer home, in everyday moments and emergencies.</p>
           </div>
           <div className="topbar-actions">
+            <a
+              className="clear-button"
+              href={window.location.port === '5173' ? 'http://localhost:5500/index.html' : '../index.html'}
+              style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              <ArrowLeft size={14} /> Dashboard
+            </a>
             <span className={`connection-status ${apiStatus}`}>
               <span className="status-dot" />
               {apiStatus === 'connected' ? 'Assistant online' : apiStatus === 'offline' ? 'API offline' : apiStatus === 'starting' ? 'Assistant starting' : 'Checking connection'}
             </span>
-            <button className="clear-button" type="button" onClick={clearChat} disabled={busy}><span aria-hidden="true">↺</span> New conversation</button>
+            <button className="clear-button" type="button" onClick={clearChat} disabled={busy} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <RotateCcw size={14} /> New conversation
+            </button>
           </div>
         </header>
 
@@ -556,22 +602,24 @@ function App() {
                     <h2>Every safer step <em>starts here.</em></h2>
                     <p>Tell us what's happening, choose a quick action, or explore how to prepare. No long questions needed.</p>
                     <div className="hero-buttons">
-                      <button className="hero-primary" type="button" onClick={() => openFlow('emergency')}>⚡ I need help now <span>→</span></button>
+                      <button className="hero-primary" type="button" onClick={() => openFlow('emergency')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <Zap size={14} /> I need help now <ArrowRight size={14} />
+                      </button>
                       <button className="hero-secondary" type="button" onClick={() => openFlow('prepare')}>Explore preparedness</button>
                     </div>
                   </div>
-                  <div className="hero-graphic" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit-center">⌂<span>✦</span></div><span className="orbit-pin pin-1">+</span><span className="orbit-pin pin-2">✳</span></div>
+                  <div className="hero-graphic" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit-center"><Home size={38} /><span><Sparkles size={16} /></span></div><span className="orbit-pin pin-1"><ShieldCheck size={14} /></span><span className="orbit-pin pin-2"><Sparkles size={14} /></span></div>
                 </div>
                 <div className="section-heading"><div><span className="tiny-kicker">HOW CAN WE HELP?</span><h3>Choose your next step</h3></div><span className="section-hint">Tap an option to begin</span></div>
                 <div className="journey-grid">
                   {[
-                    { key:'emergency', icon:'🚨', label:'Emergency help', desc:'Urgent guidance for floods, fire, heat & more', cls:'urgent' },
-                    { key:'prepare', icon:'🏡', label:'Prepare my home', desc:'A simple checklist for peace of mind', cls:'prepare' },
-                    { key:'report', icon:'📸', label:'Report a hazard', desc:'Describe a concern or attach a photo', cls:'report' },
-                    { key:'alert', icon:'🔔', label:'Understand an alert', desc:'Get an explanation of a warning', cls:'alert' },
-                  ].map((item) => (
-                    <button type="button" className={`journey-card ${item.cls}`} key={item.key} onClick={() => openFlow(item.key)}>
-                      <span className="journey-icon">{item.icon}</span><span className="journey-copy"><strong>{item.label}</strong><small>{item.desc}</small></span><span className="journey-arrow" aria-hidden="true">↗</span>
+                    { key:'emergency', Icon: ShieldAlert, label:'Emergency help', desc:'Urgent guidance for floods, fire, heat & more', cls:'urgent' },
+                    { key:'prepare', Icon: Home, label:'Prepare my home', desc:'A simple checklist for peace of mind', cls:'prepare' },
+                    { key:'report', Icon: Camera, label:'Report a hazard', desc:'Describe a concern or attach a photo', cls:'report' },
+                    { key:'alert', Icon: BellRing, label:'Understand an alert', desc:'Get an explanation of a warning', cls:'alert' },
+                  ].map(({ key, Icon, label, desc, cls }) => (
+                    <button type="button" className={`journey-card ${cls}`} key={key} onClick={() => openFlow(key)}>
+                      <span className="journey-icon"><Icon size={18} /></span><span className="journey-copy"><strong>{label}</strong><small>{desc}</small></span><span className="journey-arrow" aria-hidden="true"><ArrowUpRight size={15} /></span>
                     </button>
                   ))}
                 </div>
@@ -583,8 +631,8 @@ function App() {
                 <div className="flow-heading"><div><span className="tiny-kicker">SAFETY FIRST</span><h2 id="flow-title">What emergency are you facing?</h2></div><button className="flow-back" type="button" onClick={() => openFlow('overview')}>← Back</button></div>
                 <p className="flow-alert">If anyone is in immediate danger, contact local emergency services. Do not wait for the AI.</p>
                 <div className="emergency-grid">
-                  {emergencyActions.map((item) => <button key={item.title} type="button" disabled={busy} className={`emergency-action ${item.style}`} onClick={() => sendMessage(item.prompt)}>
-                    <span className="emergency-action-icon">{item.icon}</span><span className="emergency-action-copy"><strong>{item.title}</strong><small>{item.description}</small></span><span className="emergency-action-arrow">→</span>
+                  {emergencyActions.map(({ Icon, title, description, prompt, style }) => <button key={title} type="button" disabled={busy} className={`emergency-action ${style}`} onClick={() => sendMessage(prompt)}>
+                    <span className="emergency-action-icon"><Icon size={18} /></span><span className="emergency-action-copy"><strong>{title}</strong><small>{description}</small></span><span className="emergency-action-arrow">→</span>
                   </button>)}
                 </div>
                 <p className="flow-footnote">Quick guidance does not mean local conditions have been verified.</p>
@@ -610,7 +658,7 @@ function App() {
               <section className="flow-panel" aria-labelledby="flow-title">
                 <div className="flow-heading"><div><span className="tiny-kicker">SHARE WHAT YOU NOTICE</span><h2 id="flow-title">Describe or show a hazard</h2></div><button className="flow-back" type="button" onClick={() => openFlow('overview')}>← Back</button></div>
                 <p className="flow-subtitle">Attach a photo or type what you observed. ClimaNest can describe visible concerns and suggest general precautions.</p>
-                <div className="flow-actions"><button type="button" className="flow-action-main" disabled={busy} onClick={() => imageInputRef.current?.click()}>📷 Choose a photo</button><button type="button" className="flow-action-quiet" onClick={() => inputRef.current?.focus()}>✎ Describe it in text</button></div>
+                <div className="flow-actions"><button type="button" className="flow-action-main" disabled={busy} onClick={() => imageInputRef.current?.click()} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Camera size={15} /> Choose a photo</button><button type="button" className="flow-action-quiet" onClick={() => inputRef.current?.focus()} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Pencil size={15} /> Describe it in text</button></div>
                 <p className="flow-footnote">This does not submit a report to Safe Net Hub. Photos cannot establish that a place or person is safe.</p>
               </section>
             )}
@@ -619,24 +667,24 @@ function App() {
               <section className="flow-panel" aria-labelledby="flow-title">
                 <div className="flow-heading"><div><span className="tiny-kicker">MAKE SENSE OF WARNINGS</span><h2 id="flow-title">Understand a weather alert</h2></div><button className="flow-back" type="button" onClick={() => openFlow('overview')}>← Back</button></div>
                 <p className="flow-subtitle">Paste the text of an official warning into the message box. I'll explain its wording and general precautions, while noting what cannot be verified.</p>
-                <div className="flow-actions"><button className="flow-action-main" type="button" onClick={() => inputRef.current?.focus()}>⌨ Paste alert text below →</button><button type="button" className="flow-action-quiet" onClick={promptForWeather}>☁ Check a city's forecast</button></div>
+                <div className="flow-actions"><button type="button" className="flow-action-main" onClick={() => inputRef.current?.focus()} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Keyboard size={15} /> Paste alert text below <ArrowRight size={14} /></button><button type="button" className="flow-action-quiet" onClick={promptForWeather} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><CloudSun size={15} /> Check a city's forecast</button></div>
                 <p className="flow-footnote">ClimaNest does not currently check live official emergency alerts. Follow the issuing authority.</p>
               </section>
             )}
 
             {activeFlow === 'conversation' && (
               <div className="conversation-shortcuts"><div><span className="tiny-kicker">QUICK RESPONSE</span><strong>Need emergency guidance?</strong></div><div className="shortcut-buttons">
-                {emergencyActions.map((item) => <button title={item.description} key={item.title} type="button" disabled={busy} onClick={() => sendMessage(item.prompt)}><span>{item.icon}</span> {item.title}</button>)}
+                {emergencyActions.map(({ Icon, title, description, prompt }) => <button title={description} key={title} type="button" disabled={busy} onClick={() => sendMessage(prompt)}><span><Icon size={13} /></span> {title}</button>)}
               </div></div>
             )}
 
             <div className="conversation-heading">
-              <div><span className="heading-spark">✺</span><strong>Conversation</strong><span className="conversation-count">{messages.filter((m) => m.role === 'user').length} messages sent</span></div>
+              <div><span className="heading-spark"><Sparkles size={16} /></span><strong>Conversation</strong><span className="conversation-count">{messages.filter((m) => m.role === 'user').length} messages sent</span></div>
               {messages.length > 0 && <button type="button" onClick={() => openFlow('overview')}>Explore actions ↗</button>}
             </div>
             <div className="conversation" ref={conversationRef} role="log" aria-label="Conversation history" aria-live="polite" aria-relevant="additions">
-              {messages.length === 0 && <div className="conversation-empty"><span>✦</span><div><strong>Ask anything about staying safe.</strong><p>Try one of these to get started:</p></div><div className="starter-prompts">
-                {suggestions.map((item) => <button type="button" key={item.title} disabled={busy} onClick={() => sendMessage(item.prompt)}>{item.icon} {item.title} <span>↗</span></button>)}
+              {messages.length === 0 && <div className="conversation-empty"><span><Sparkles size={18} /></span><div><strong>Ask anything about staying safe.</strong><p>Try one of these to get started:</p></div><div className="starter-prompts">
+                {suggestions.map(({ Icon, title, prompt }) => <button type="button" key={title} disabled={busy} onClick={() => sendMessage(prompt)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon size={14} /> {title} <span>↗</span></button>)}
               </div></div>}
               {messages.map((message,index) => <article key={`${index}-${message.role}`} className={`message-row ${message.role}`}>
                 {message.role === 'assistant' && <span className="avatar assistant-avatar"><BrandMark /></span>}
@@ -644,30 +692,30 @@ function App() {
                   {message.role === 'assistant' ? <div className="answer-text">{renderRichText(message.content)}</div> : <><p>{message.content}</p>{message.imageUrl && <img className="message-image" src={message.imageUrl} alt="Submitted hazard photo" />}</>}
                   {message.role === 'assistant' && message.mode && message.mode !== 'error' && <span className={`answer-mode ${message.mode}`}>{message.mode === 'emergency' ? '⚠ General emergency guidance' : message.mode === 'weather' ? '☁ Weather data' : message.mode === 'image' ? '◉ Image observations · verify locally' : '✧ Knowledge-base answer'}</span>}
                   {message.role === 'assistant' && Array.isArray(message.sources) && message.sources.length > 0 && <details className="sources"><summary>Sources ({message.sources.length})</summary><ul>{message.sources.map((source,i) => <li key={i}>{source}</li>)}</ul></details>}
-                  {message.role === 'assistant' && message.mode !== 'error' && <div className="message-tools"><button type="button" onClick={() => speaking ? stopSpeaking() : speakText(message.content)}>{speaking ? '■ Stop' : '◖ Read aloud'}</button><button type="button" onClick={() => copyAnswer(message.content)}>⧉ Copy</button></div>}
+                  {message.role === 'assistant' && message.mode !== 'error' && <div className="message-tools"><button type="button" onClick={() => speaking ? stopSpeaking() : speakText(message.content)} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>{speaking ? <><Square size={12} /> Stop</> : <><Volume2 size={13} /> Read aloud</>}</button><button type="button" onClick={() => copyAnswer(message.content)} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Copy size={12} /> Copy</button></div>}
                 </div></div>
                 {message.role === 'user' && <span className="avatar user-avatar">Y</span>}
               </article>)}
               {busy && <div className="message-row assistant"><span className="avatar assistant-avatar"><BrandMark /></span><div className="typing-bubble" role="status"><span/><span/><span/><small>{analyzingImage ? 'Checking the photo for visible hazards…' : 'Finding the most relevant guidance…'}</small></div></div>}
             </div>
 
-            {error && <div className="error-banner" role="alert"><span>⚠</span><p>{error}</p><button type="button" aria-label="Dismiss error" onClick={() => setError('')}>×</button></div>}
-            {selectedImage && <div className="selected-image"><img src={selectedImage.previewUrl} alt="Selected photo preview"/><span>{selectedImage.file.name}</span><button type="button" onClick={removeSelectedImage} aria-label="Remove selected image">×</button><button type="button" disabled={busy} onClick={analyzeSelectedImage}>Analyze photo →</button></div>}
+            {error && <div className="error-banner" role="alert"><span><AlertTriangle size={16} /></span><p>{error}</p><button type="button" aria-label="Dismiss error" onClick={() => setError('')}><X size={16} /></button></div>}
+            {selectedImage && <div className="selected-image"><img src={selectedImage.previewUrl} alt="Selected photo preview"/><span>{selectedImage.file.name}</span><button type="button" onClick={removeSelectedImage} aria-label="Remove selected image"><X size={14} /></button><button type="button" disabled={busy} onClick={analyzeSelectedImage}>Analyze photo →</button></div>}
             <div className="composer-zone"><form className="composer" onSubmit={handleSubmit}>
               <label className="sr-only" htmlFor="chat-question">Ask ClimaNest</label>
               <input ref={imageInputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageSelection} disabled={busy} aria-label="Select photo"/>
-              <button type="button" className="composer-tool" title="Upload a photo" aria-label="Upload a photo" onClick={() => imageInputRef.current?.click()} disabled={busy}>⌁</button>
-              <button type="button" className={`composer-tool mic-tool ${listening?'listening':''}`} title="Voice input" aria-label={listening ? 'Stop voice input' : 'Speak a question'} disabled={busy} onClick={toggleVoiceInput}>{listening?'■':'🎙'}</button>
+              <button type="button" className="composer-tool" title="Upload a photo" aria-label="Upload a photo" onClick={() => imageInputRef.current?.click()} disabled={busy}><Paperclip size={18} /></button>
+              <button type="button" className={`composer-tool mic-tool ${listening?'listening':''}`} title="Voice input" aria-label={listening ? 'Stop voice input' : 'Speak a question'} disabled={busy} onClick={toggleVoiceInput}>{listening ? <Square size={15} /> : <Mic size={18} />}</button>
               <textarea ref={inputRef} id="chat-question" rows={1} value={question} onChange={(event)=>setQuestion(event.target.value)} onKeyDown={handleComposerKeyDown} placeholder={listening ? 'Listening… speak now' : 'Describe your situation or ask a question…'} maxLength={2000} disabled={busy}/>
-              <button type="submit" className="send-button" disabled={busy || (!question.trim() && !selectedImage)} aria-label={selectedImage?'Analyze photo':'Send message'}>{busy ? '…' : '➤'}</button>
+              <button type="submit" className="send-button" disabled={busy || (!question.trim() && !selectedImage)} aria-label={selectedImage?'Analyze photo':'Send message'} style={{ display: 'grid', placeItems: 'center' }}>{busy ? '…' : <Send size={17} />}</button>
             </form><div className="composer-meta"><span>↵ to send · Shift + ↵ for a new line</span><span>AI guidance is not a verified emergency alert</span></div></div>
           </section>
 
           <aside className="info-rail" aria-label="Additional assistance">
-            <section className="rail-card readiness-card"><div className="rail-card-heading"><span className="rail-icon readiness-icon">✓</span><div><span className="tiny-kicker">YOUR NEXT STEPS</span><h3>Ready starts small.</h3></div></div><div className="progress-line"><span style={{width:`${tasksDone/3*100}%`}}/></div><div className="progress-label"><strong>{tasksDone} / 3</strong><span>Starter tasks completed</span></div><div className="readiness-items">{taskItems.map((task) => <label key={task.id}><input type="checkbox" checked={completedTasks.includes(task.id)} onChange={() => toggleTask(task.id)}/><span>{task.label}</span></label>)}</div><button className="rail-link" type="button" onClick={() => openFlow('prepare')}>Explore checklist <span>→</span></button><p className="rail-fine">Session-only checklist · Not an official Safe Score</p></section>
-            <section className="rail-card forecast-card"><div className="rail-card-heading"><span className="rail-icon weather-icon">☁</span><div><span className="tiny-kicker">LOCAL WEATHER</span><h3>Look ahead</h3></div></div><p>See current conditions or a forecast for the city you choose.</p><button className="rail-link" type="button" disabled={busy} onClick={promptForWeather}>Check city forecast <span>→</span></button><p className="rail-fine">OpenWeather data requires internet access</p></section>
-            <section className="rail-card tool-card"><div className="rail-card-heading"><span className="rail-icon tool-icon">◉</span><div><span className="tiny-kicker">MULTIMODAL TOOLS</span><h3>More than a chat</h3></div></div><div className="tool-entry"><span>🎙</span><div><strong>Speak your situation</strong><small>Transcribe before sending</small></div></div><div className="tool-entry"><span>▧</span><div><strong>Share a photo</strong><small>Describe visible hazards</small></div></div><div className="tool-entry"><span>◖</span><div><strong>Listen to guidance</strong><small>Replay the response in audio</small></div></div><label className="auto-voice"><input type="checkbox" checked={autoSpeak} onChange={(event) => { setAutoSpeak(event.target.checked); if (!event.target.checked) stopSpeaking() }} /><span>Read new replies aloud <small>First 320 characters · browser speech</small></span></label></section>
-            <section className="transparency-note"><span>ⓘ</span><p>Important: ClimaNest cannot confirm live shelter availability, evacuation routes, or official alerts in this standalone prototype.</p></section>
+            <section className="rail-card readiness-card"><div className="rail-card-heading"><span className="rail-icon readiness-icon"><Check size={18} /></span><div><span className="tiny-kicker">YOUR NEXT STEPS</span><h3>Ready starts small.</h3></div></div><div className="progress-line"><span style={{width:`${tasksDone/3*100}%`}}/></div><div className="progress-label"><strong>{tasksDone} / 3</strong><span>Starter tasks completed</span></div><div className="readiness-items">{taskItems.map((task) => <label key={task.id}><input type="checkbox" checked={completedTasks.includes(task.id)} onChange={() => toggleTask(task.id)}/><span>{task.label}</span></label>)}</div><button className="rail-link" type="button" onClick={() => openFlow('prepare')}>Explore checklist <span>→</span></button><p className="rail-fine">Session-only checklist · Not an official Safe Score</p></section>
+            <section className="rail-card forecast-card"><div className="rail-card-heading"><span className="rail-icon weather-icon"><CloudSun size={20} /></span><div><span className="tiny-kicker">LOCAL WEATHER</span><h3>Look ahead</h3></div></div><p>See current conditions or a forecast for the city you choose.</p><button className="rail-link" type="button" disabled={busy} onClick={promptForWeather}>Check city forecast <span>→</span></button><p className="rail-fine">OpenWeather data requires internet access</p></section>
+            <section className="rail-card tool-card"><div className="rail-card-heading"><span className="rail-icon tool-icon"><Sparkles size={18} /></span><div><span className="tiny-kicker">MULTIMODAL TOOLS</span><h3>More than a chat</h3></div></div><div className="tool-entry"><span><Mic size={16} /></span><div><strong>Speak your situation</strong><small>Transcribe before sending</small></div></div><div className="tool-entry"><span><Camera size={16} /></span><div><strong>Share a photo</strong><small>Describe visible hazards</small></div></div><div className="tool-entry"><span><Volume2 size={16} /></span><div><strong>Listen to guidance</strong><small>Replay the response in audio</small></div></div><label className="auto-voice"><input type="checkbox" checked={autoSpeak} onChange={(event) => { setAutoSpeak(event.target.checked); if (!event.target.checked) stopSpeaking() }} /><span>Read new replies aloud <small>First 320 characters · browser speech</small></span></label></section>
+            <section className="transparency-note"><span><Info size={16} /></span><p>Important: ClimaNest cannot confirm live shelter availability, evacuation routes, or official alerts in this standalone prototype.</p></section>
           </aside>
         </div>
       </section>
