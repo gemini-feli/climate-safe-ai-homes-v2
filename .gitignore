@@ -22,3 +22,25 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Secrets: env files and Firebase/Google service-account keys
+.env
+**/.env
+**/firebase-config.json
+*firebase-adminsdk*.json
+**/serviceAccountKey*.json
+*.pem
+*.key
+**/credentials.json
+
+# Python environments and caches
+.venv/
+**/.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node and build output
+node_modules/
+**/target/

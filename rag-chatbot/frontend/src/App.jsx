@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
+// Development leaves this empty, so requests stay on the Vite server and its
+// proxy forwards /api to FastAPI on port 8000. The production build sets
+// VITE_API_BASE to http://127.0.0.1:8000 and calls FastAPI directly.
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
+
+function apiUrl(path) {
+  return `${API_BASE}${path}`
+}
+
 const suggestions = [
   { icon: '🌊', title: 'Prepare for a flood', prompt: 'How can I prepare my home for a flood?' },
   { icon: '🌡️', title: 'Stay safe in a heatwave', prompt: 'How can I keep my home safe during a heatwave?' },
@@ -106,7 +115,7 @@ function App() {
 
     async function checkApi() {
       try {
-        const response = await fetch('/api/health')
+        const response = await fetch(apiUrl('/api/health'))
         if (!response.ok) throw new Error('API unavailable')
         const data = await response.json()
         if (!cancelled) {
@@ -161,7 +170,7 @@ function App() {
     setSending(true)
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: cleanQuestion }),
@@ -246,7 +255,7 @@ function App() {
     formData.append('question', questionToAsk)
 
     try {
-      const response = await fetch('/api/analyze-image', {
+      const response = await fetch(apiUrl('/api/analyze-image'), {
         method: 'POST',
         body: formData,
       })
@@ -392,7 +401,7 @@ function App() {
     setError('')
 
     try {
-      const response = await fetch('/api/clear', { method: 'POST' })
+      const response = await fetch(apiUrl('/api/clear'), { method: 'POST' })
       if (!response.ok) throw new Error('Could not clear conversation memory.')
 
       if ('speechSynthesis' in window) window.speechSynthesis.cancel()

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClimaNest Assistant</title>
+  <link rel="stylesheet" href="./css/profile.css" />
+  <link rel="stylesheet" href="./css/assistant.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-section">
+      <a href="index.html" title="Back to dashboard">
+        <img src="./images/ClimaNest.jpeg" alt="ClimaNest" class="logo" />
+      </a>
+      <div>
+        <h1>ClimaNest Assistant</h1>
+        <span class="tagline">Knowledge assistant for home safety, weather, and preparedness</span>
+      </div>
+    </div>
+    <a class="assistant-back" href="index.html">Back to dashboard</a>
+  </header>
+
+  <p class="assistant-note" id="assistantNote">
+    Rescue Buddy is unchanged and still opens from the dashboard.
+    This panel loads the built assistant. It talks directly to FastAPI on port 8000.
+    For development, <code>npm run dev</code> inside <code>rag-chatbot/frontend</code> still serves the same app at <code>http://127.0.0.1:5173</code> and proxies API calls.
+  </p>
+
+  <iframe
+    id="assistantFrame"
+    class="assistant-frame"
+    title="ClimaNest knowledge assistant"
+    src="rag-assistant/index.html"
+  ></iframe>
+</body>
+</html>

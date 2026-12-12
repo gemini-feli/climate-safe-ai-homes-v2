@@ -73,6 +73,10 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "http://localhost:5501",
+        "http://127.0.0.1:5501",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -156,6 +160,10 @@ def chat(request: ChatRequest):
             mode = "rag"
 
         with chat_lock:
+            # A "what about ...?" follow-up should only continue a weather
+            # thread right after a weather answer, not several turns later.
+            if mode != "weather":
+                chatbot.last_weather_city = None
             chatbot.conversation_history.extend([
                 {"role": "user", "content": message},
                 {"role": "assistant", "content": answer},

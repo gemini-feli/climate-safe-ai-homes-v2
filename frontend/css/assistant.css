@@ -1,0 +1,40 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.assistant-back {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.assistant-back:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.assistant-note {
+  margin: 16px 20px 0;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.assistant-note code {
+  font-size: 0.85rem;
+}
+
+.assistant-frame {
+  flex: 1;
+  width: calc(100% - 40px);
+  min-height: 70vh;
+  margin: 16px 20px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}

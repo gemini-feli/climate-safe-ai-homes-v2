@@ -48,7 +48,9 @@ if tf is not None:
         print(f"⚠️ Model load error: {e}")
 
 # OpenAI client
-openai_client = OpenAI()
+# Only create the client when a key exists: OpenAI() raises at startup without
+# one, and every call below is already guarded by _has_openai_key().
+openai_client = OpenAI() if os.getenv("OPENAI_API_KEY") else None
 def _has_openai_key(): return bool(os.getenv("OPENAI_API_KEY"))
 
 # CSV Knowledge Base
