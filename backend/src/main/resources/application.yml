@@ -3,7 +3,7 @@ server:
 
 openweather:
   api:
-    key: 150d22647ee643cfbb363001253008
+    key: ${OPENWEATHER_API_KEY:}
 
 alerts:
   scheduler:
